@@ -49,6 +49,16 @@ function RequestsPage({ user, token, authChecked }) {
     };
   }, [token, user, statusFilter, isAdmin, reloadKey]);
 
+  // Refresh the table every 5 seconds, so a change made in another window (for example the admin approving a request)
+  // shows up here without logging out or refreshing. It pauses while this browser tab is hidden.
+  useEffect(() => {
+    if (!user) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") setReloadKey((k) => k + 1);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [user]);
+
   function reload() {
     setLoading(true);
     setReloadKey((k) => k + 1);
