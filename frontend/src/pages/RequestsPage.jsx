@@ -152,7 +152,7 @@ function RequestsPage({ user, token, authChecked }) {
       {!loading && requests.length === 0 && !error ? (
         <p className="empty">
           {statusFilter ? "No requests have this status." : "No requests yet."}{" "}
-          {!statusFilter && <Link to="/requests/new">Send a request</Link>}
+          {!statusFilter && !isAdmin && <Link to="/requests/new">Send a request</Link>}
         </p>
       ) : (
         requests.length > 0 && (
